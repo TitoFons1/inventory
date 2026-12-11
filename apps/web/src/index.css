@@ -1,0 +1,486 @@
+@import 'tailwindcss';
+/* Google Fonts autoalojadas (la CSP solo permite 'self' y asi funcionan sin conexion). */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/bricolage-grotesque';
+
+/* `dark:` sigue al tema elegido (oscuro o noche) y, sin eleccion, al del sistema. */
+@custom-variant dark {
+  &:where(
+    [data-theme='dark'],
+    [data-theme='dark'] *,
+    [data-theme='night'],
+    [data-theme='night'] *
+  ) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Tokens de diseño. Paleta de la marca (Adobe Color «Mi tema»):
+ *   azul #00508F · marino #14293A · cielo #ADDBFF · ocre #8F5601 · arena #FFCD82 · cacao #4F3815
+ * Tres temas: claro (papel calido + azul), oscuro (marino + cielo) y noche (oscuro calido con
+ * arena y ocre, sin luz azul). Claro por defecto; oscuro segun el sistema, salvo que se fuerce con
+ * <html data-theme="light|dark|night"> (Piso > Apariencia, o la noche automatica por horario).
+ * Cada seccion guarda su color por nombre y aqui se resuelve a un tono con >= 3:1 de contraste.
+ */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-muted: #efebe3;
+  --border: #e3ddd2;
+  --border-strong: #c9c0b0;
+  --text: #14293a;
+  --text-muted: #55636f;
+  --primary: #00508f;
+  --primary-strong: #14293a;
+  --primary-soft: #addbff;
+  --primary-contrast: #ffffff;
+  --accent: #8f5601;
+  --accent-bright: #ffcd82;
+  --danger: #b3261e;
+  --danger-contrast: #ffffff;
+  --success: #2f7a45;
+  --warning: #8f5601;
+  --warning-contrast: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #14293a 0%, #00508f 60%, #2f74ad 100%);
+  --material: rgb(246 244 239 / 0.72);
+  --shadow-sm: 0 1px 2px rgb(20 41 58 / 0.06), 0 1px 1px rgb(20 41 58 / 0.04);
+  --shadow-md: 0 6px 20px -6px rgb(20 41 58 / 0.14), 0 2px 4px -2px rgb(20 41 58 / 0.06);
+  --shadow-lg: 0 28px 56px -16px rgb(20 41 58 / 0.32);
+
+  --section-verde: #2f7a45;
+  --section-azul: #00508f;
+  --section-naranja: #b9530a;
+  --section-violeta: #6a4bc4;
+  --section-rosa: #b8336a;
+  --section-turquesa: #0f7584;
+  --section-amarillo: #8f5601;
+  --section-rojo: #c62828;
+  --section-gris: #55636f;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0c1823;
+    --surface: #14293a;
+    --surface-muted: #1b3348;
+    --border: #24405a;
+    --border-strong: #375a7a;
+    --text: #eef4fa;
+    --text-muted: #a9bccd;
+    --primary: #addbff;
+    --primary-strong: #d4ecff;
+    --primary-soft: #00508f;
+    --primary-contrast: #0c1823;
+    --accent: #ffcd82;
+    --accent-bright: #ffcd82;
+    --danger: #ff8a80;
+    --danger-contrast: #1f0806;
+    --success: #8fd3a0;
+    --warning: #ffcd82;
+    --warning-contrast: #231703;
+    --warning-contrast: #231703;
+    --brand-gradient: linear-gradient(135deg, #14293a 0%, #00508f 60%, #2f74ad 100%);
+    --material: rgb(12 24 35 / 0.7);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-md: 0 8px 22px -8px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 28px 56px -16px rgb(0 0 0 / 0.65);
+
+    --section-verde: #8fd3a0;
+    --section-azul: #addbff;
+    --section-naranja: #ffb07a;
+    --section-violeta: #c3b1ff;
+    --section-rosa: #ffa3c6;
+    --section-turquesa: #7fd8e0;
+    --section-amarillo: #ffcd82;
+    --section-rojo: #ff8a80;
+    --section-gris: #a9bccd;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0c1823;
+  --surface: #14293a;
+  --surface-muted: #1b3348;
+  --border: #24405a;
+  --border-strong: #375a7a;
+  --text: #eef4fa;
+  --text-muted: #a9bccd;
+  --primary: #addbff;
+  --primary-strong: #d4ecff;
+  --primary-soft: #00508f;
+  --primary-contrast: #0c1823;
+  --accent: #ffcd82;
+  --accent-bright: #ffcd82;
+  --danger: #ff8a80;
+  --danger-contrast: #1f0806;
+  --success: #8fd3a0;
+  --warning: #ffcd82;
+  --brand-gradient: linear-gradient(135deg, #14293a 0%, #00508f 60%, #2f74ad 100%);
+  --material: rgb(12 24 35 / 0.7);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 8px 22px -8px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 28px 56px -16px rgb(0 0 0 / 0.65);
+
+  --section-verde: #8fd3a0;
+  --section-azul: #addbff;
+  --section-naranja: #ffb07a;
+  --section-violeta: #c3b1ff;
+  --section-rosa: #ffa3c6;
+  --section-turquesa: #7fd8e0;
+  --section-amarillo: #ffcd82;
+  --section-rojo: #ff8a80;
+  --section-gris: #a9bccd;
+
+  color-scheme: dark;
+}
+
+/* Modo noche: calido y tenue. */
+:root[data-theme='night'] {
+  --bg: #100c08;
+  --surface: #19130c;
+  --surface-muted: #231a10;
+  --border: #322617;
+  --border-strong: #4d3a22;
+  --text: #f2e3c9;
+  --text-muted: #bba480;
+  --primary: #ffcd82;
+  --primary-strong: #ffdfae;
+  --primary-soft: #4f3815;
+  --primary-contrast: #231703;
+  --accent: #d9a05a;
+  --accent-bright: #ffcd82;
+  --danger: #f29a80;
+  --danger-contrast: #230a04;
+  --success: #b8c98a;
+  --warning: #f0b061;
+  --warning-contrast: #231703;
+  --brand-gradient: linear-gradient(135deg, #4f3815 0%, #8f5601 100%);
+  --material: rgb(16 12 8 / 0.72);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 8px 22px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 28px 56px -16px rgb(0 0 0 / 0.75);
+
+  --section-verde: #b8c98a;
+  --section-azul: #c9b99a;
+  --section-naranja: #f0a36a;
+  --section-violeta: #cfa9b6;
+  --section-rosa: #e9a59a;
+  --section-turquesa: #b9c4a0;
+  --section-amarillo: #ffcd82;
+  --section-rojo: #f29a80;
+  --section-gris: #bba480;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-danger: var(--danger);
+  --color-danger-contrast: var(--danger-contrast);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-contrast: var(--warning-contrast);
+
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', ui-sans-serif, sans-serif;
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-raised: var(--shadow-md);
+  --shadow-overlay: var(--shadow-lg);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Muelle amortiguado tipo iOS (damping ~0.8): sobrepasa un 2 % y se asienta. */
+  --ease-spring: linear(
+    0,
+    0.034 1.8%,
+    0.128 3.8%,
+    0.437 9.2%,
+    0.62 12.7%,
+    0.763 16.4%,
+    0.868 20.3%,
+    0.94 24.5%,
+    0.986 29.1%,
+    1.011 34.3%,
+    1.019 40.6%,
+    1.014 49.1%,
+    1.003 63.6%,
+    1
+  );
+  /* Muelle con rebote (solo para «pops» de confirmacion). */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Titulos con la tipografia de display: algo mas de caracter sin perder legibilidad. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+h1 {
+  letter-spacing: -0.025em;
+}
+
+/* Importes y cantidades alineados. */
+.tabular-nums,
+[data-money] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Movil: lo enfocado o desplazado a la vista no queda bajo las barras fijas. */
+@media (max-width: 47.99rem) {
+  html {
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Evita el desplazamiento horizontal en movil por contenido largo (URLs, titulos). */
+body {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Movimiento                                                                                  */
+/* ------------------------------------------------------------------------------------------ */
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Entrada de cada pantalla. */
+.page-enter {
+  animation: enter-up 480ms var(--ease-spring) both;
+}
+
+/* Listas y tarjetas que entran en cascada (hasta 12 elementos; el resto, a la vez). */
+.stagger > * {
+  animation: enter-up 460ms var(--ease-spring) both;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 20ms;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 55ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 90ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 125ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 160ms;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 195ms;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 230ms;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 265ms;
+}
+.stagger > *:nth-child(9) {
+  animation-delay: 300ms;
+}
+.stagger > *:nth-child(10) {
+  animation-delay: 335ms;
+}
+.stagger > *:nth-child(n + 11) {
+  animation-delay: 370ms;
+}
+
+.animate-pop {
+  animation: pop 320ms var(--ease-bounce);
+}
+
+/* Cambio de pantalla con View Transitions (navegadores que lo admiten). */
+::view-transition-old(root) {
+  animation: 160ms ease-out both enter-fade reverse;
+}
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out-quart) both enter-fade;
+}
+
+/* Dialogos nativos: hoja inferior en movil, tarjeta centrada en escritorio. */
+dialog {
+  color: var(--text);
+}
+dialog[open] {
+  animation: sheet-up 480ms var(--ease-spring);
+}
+@media (min-width: 48rem) {
+  dialog[open] {
+    animation: enter-scale 420ms var(--ease-spring);
+  }
+}
+dialog::backdrop {
+  background: rgb(11 18 28 / 0.5);
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+dialog[open]::backdrop {
+  animation: enter-fade 260ms ease-out;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.toast-enter {
+  animation: toast-in 520ms var(--ease-spring);
+}
+
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 0%,
+    color-mix(in srgb, var(--surface-muted) 55%, var(--surface)) 50%,
+    var(--surface-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Material translucido (barras y hojas), como los de iOS. */
+.material {
+  background: var(--material);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+
+/* Fondo de las pantallas de acceso: brillo suave con los colores de la marca. */
+.brand-glow {
+  background:
+    radial-gradient(
+      60rem 30rem at 110% -10%,
+      color-mix(in srgb, var(--accent-bright) 22%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 28rem at -20% 110%,
+      color-mix(in srgb, var(--primary) 16%, transparent),
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+/* Cambio de tema suave (sin animar el primer pintado). */
+html.theme-fade,
+html.theme-fade * {
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease,
+    color 400ms ease !important;
+}
+
+/* «Reducir transparencia» (iOS/macOS): materiales opacos. */
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+  dialog::backdrop {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Chips de secciones: desplazamiento horizontal sin barra visible en movil. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

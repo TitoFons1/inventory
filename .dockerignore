@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+**/dist
+coverage
+test-results
+playwright-report
+.git
+.env
+.env.*
+!.env.example
+apps/api/data
+*.db
+*.db-*
+.DS_Store
+docker.env
+docker-compose.yml

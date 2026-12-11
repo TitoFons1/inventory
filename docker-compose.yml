@@ -1,0 +1,39 @@
+# Organizador del piso en un servidor propio (Docker / Portainer), detras de Cloudflare Tunnel o
+# Tailscale. Puede convivir con el Organizador DAM: usa otro contenedor, otro volumen y el puerto
+# 3100 del servidor. Guia completa: docs/02-despliegue.md
+#
+#   cp docker.env.example docker.env      # y rellena BASE_URL y BETTER_AUTH_SECRET
+#   docker compose --env-file docker.env up -d --build
+# Nombre fijo del proyecto: el volumen se llama siempre organizador-piso_piso-data.
+name: organizador-piso
+
+services:
+  piso:
+    build: .
+    image: organizador-piso:latest
+    container_name: organizador-piso
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${HOST_PORT:-3100}:3000'
+    environment:
+      # URL con la que abris la app en el navegador. Si no coincide, las peticiones que modifican
+      # datos se rechazan con 403 (comprobacion de origen).
+      BASE_URL: '${BASE_URL:?Define BASE_URL (p. ej. https://piso.tu-dominio.com)}'
+      BETTER_AUTH_SECRET: '${BETTER_AUTH_SECRET:?Genera uno con openssl rand -base64 32}'
+      # Abierto solo mientras creais las cuentas; despues, false y `docker compose up -d`.
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      # Numero de proxies delante de la app (1 = el tunel). NO uses `true`: es falsificable.
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+    volumes:
+      # SQLite (/data/piso.db) y copias de seguridad (/data/backups).
+      - piso-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  piso-data:

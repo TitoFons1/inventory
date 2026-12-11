@@ -1,0 +1,16 @@
+# Solo si cloudflared corre en OTRO contenedor: pone la app en la misma red que el tunel, y en el
+# tunel el servicio es  http://organizador-piso:3000  (el nombre del contenedor, no localhost).
+#
+#   docker compose --env-file docker.env -f docker-compose.yml -f docker-compose.cloudflared.yml up -d --build
+#
+# Define PROXY_NETWORK con el nombre de la red que ya comparte tu cloudflared (`docker network ls`).
+services:
+  piso:
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}
